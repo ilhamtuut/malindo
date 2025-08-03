@@ -59,6 +59,66 @@
             align-items: center;
             justify-content: center;
         }
+
+        .image-slide {
+            height: 695px;
+        }
+
+        @media (max-width: 1199px) {
+            .image-slide {
+                min-height: auto;
+                height: 600px;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .image-slide {
+                height: 450px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .image-slide {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .image-slide {
+                height: 290px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .image-slide {
+                height: 195px;
+            }
+        }
+
+        .carousel-caption {
+            position: absolute;
+            right: 0%;
+            bottom: 20px;
+            left: 0%;
+            z-index: 10;
+            padding-top: 20px;
+            padding-bottom: 0px;
+            color: #fff;
+            text-align: center;
+            background-color: #00000082;
+        }
+
+        .carousel-indicators li {
+            background-color: #2345f3 !important;
+        }
+
+        .overflow-x-auto {
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+            scroll-behavior: smooth;
+        }
+
     </style>
 </head>
 
@@ -134,8 +194,10 @@
                         <li><a href="#intro-section">About</a></li>
                         <li><a href="#why-token">Why Malindo</a></li>
                         <li><a href="#roadmap">Growth Path</a></li>
-                        <li onclick="location.href='https://malindoindonesia.com/news/all'"><a href="https://malindoindonesia.com/news/all">News</a></li>
-                        <li onclick="location.href='https://malindoindonesia.com/gallery/all'"><a href="https://malindoindonesia.com/gallery/all">Gallery</a></li>
+                        <li onclick="location.href='https://malindoindonesia.com/news/all'"><a
+                                href="https://malindoindonesia.com/news/all">News</a></li>
+                        <li onclick="location.href='https://malindoindonesia.com/gallery/all'"><a
+                                href="https://malindoindonesia.com/gallery/all">Gallery</a></li>
                         <li><a href="#contact-section">Contact</a></li>
                     </ul>
                 </div><!-- /.Side-menu -->
@@ -143,9 +205,50 @@
             </div><!-- / Hidden Bar Wrapper -->
         </section>
         <!-- / Hidden Bar -->
+        @php
+            $count = count($sliders);
+        @endphp
+        @if ($count > 0)
+            <section class="banner-section banner-two">
+                <div class="banner-container" style="padding-top: 84px; padding-bottom: 50px;">
+                    <div id="carouselExampleCaptions" class="carousel slide" data-ride="carousel">
+                        <ol class="carousel-indicators">
+                            @for ($i = 0; $i < $count; $i++)
+                                <li data-target="#carouselExampleCaptions" data-slide-to="{{ $i }}"
+                                    class="{{ $i == 0 ? 'active' : '' }}"></li>
+                            @endfor
+                        </ol>
+                        <div class="carousel-inner">
+                            @foreach ($sliders as $key => $item)
+                                <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
+                                    <img src="{{ asset('storage/' . $item->image_path) }}"
+                                        class="d-block w-100 image-slide" alt="{{ $item->title }}">
+                                    <div class="carousel-caption d-none d-md-block">
+                                        <h5 class="text-white">{{ $item->title }}</h5>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                        @if ($count > 1)
+                            <button class="carousel-control-prev" type="button" data-target="#carouselExampleCaptions"
+                                data-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="sr-only">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button"
+                                data-target="#carouselExampleCaptions" data-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="sr-only">Next</span>
+                            </button>
+                        @endif
+                    </div>
+                </div>
+            </section>
+        @endif
 
         <!-- Banner Section -->
-        <section class="intro-section" id="intro-section" style="padding-top: 100px;">
+        <section class="intro-section" id="intro-section"
+            style="padding-top: {{ count($sliders) > 0 ? '0px' : '100px' }};">
             <div class="auto-container">
 
                 <div class="row clearfix">
@@ -185,15 +288,10 @@
                         </div>
                     </div>
                     <!--Image Column-->
-                    <div class="image-col col-lg-6 col-md-12 col-sm-12 d-flex align-items-center justify-content-center" style="min-height: 100%;">
+                    <div class="image-col col-lg-6 col-md-12 col-sm-12 d-flex align-items-center justify-content-center"
+                        style="min-height: 100%;">
                         <div class="video-wrapper position-relative">
-                            <video 
-                                class="custom-video" 
-                                autoplay 
-                                muted 
-                                loop 
-                                playsinline
-                            >
+                            <video class="custom-video" autoplay muted loop playsinline>
                                 <source src="/video/vid-2.mp4" type="video/mp4">
                                 Browser Anda tidak mendukung pemutaran video.
                             </video>
@@ -377,13 +475,7 @@
                     <!--Image Column-->
                     <div class="image-col col-lg-6 col-md-12 col-sm-12">
                         <div class="video-wrapper position-relative">
-                            <video 
-                                class="custom-video" 
-                                autoplay 
-                                muted 
-                                loop 
-                                playsinline
-                            >
+                            <video class="custom-video" autoplay muted loop playsinline>
                                 <source src="/video/vid-1.mp4" type="video/mp4">
                                 Browser Anda tidak mendukung pemutaran video.
                             </video>
@@ -392,9 +484,6 @@
                 </div>
             </div>
         </section>
-
-
-
 
         <!--Roadmap Section-->
         <section class="roadmap-two" id="roadmap">
@@ -489,20 +578,29 @@
                     <h2>Team</h2>
                 </div>
                 <div class="tabs-box">
+                    <div class="tab-buttons">
+                        <ul class="clearfix">
+                            <li class="tab-btn active-btn" data-tab="#all-tab-1"><span>Main</span></li>
+                            @foreach ($groups as $group)
+                                <li class="tab-btn show-team" data-tab="#all-tab-team" data-group="{{ strtolower($group->name) }}"><span>{{ $group->name }}</span></li>
+                            @endforeach
+                        </ul>
+                    </div>
                     <div class="tabs-content">
                         <!--Tab-->
-                        <div class="tab active-tab" id="team-tab-1">
-                            <div class="row clearfix">
-                                
-                                <div class="team-block-two col-xl-1 col-lg-4 col-md-6 col-sm-12"></div>
+                        <div class="tab active-tab" id="all-tab-1">
+                            <div class="row clearfix justify-content-center text-center">
+
                                 <!--Team Block-->
                                 <div class="team-block-two col-xl-2 col-lg-4 col-md-6 col-sm-12">
                                     <div class="inner-box">
                                         <div class="image-box"><a href="#"><img style="max-height: 420px;"
                                                     src="images/team/founder.jpeg" alt=""></a></div>
                                         <div class="lower-box p-2 text-center">
-                                            <h5 style="font-size: 16px">Dato’ Paduka Seri Dr. Zainal Abidin bin A. Hamid</h5>
-                                            <div class="designation2" style="font-size: 14px">Founder and President Commissioner </div>
+                                            <h5 style="font-size: 16px">Dato’ Paduka Seri Dr. Zainal Abidin bin A.
+                                                Hamid</h5>
+                                            <div class="designation2" style="font-size: 14px">Founder and President
+                                                Commissioner </div>
                                         </div>
                                     </div>
                                 </div>
@@ -514,7 +612,8 @@
                                                     src="images/team/yedi.jpg" alt=""></a></div>
                                         <div class="lower-box p-2 text-center">
                                             <h5 style="font-size: 16px">Yedi Sugiyanto</h5>
-                                            <div class="designation2" style="font-size: 14px">Director of finance</div>
+                                            <div class="designation2" style="font-size: 14px">Director of finance
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -526,7 +625,8 @@
                                                     src="images/team/dir.jpg" alt=""></a></div>
                                         <div class="lower-box p-2 text-center">
                                             <h5 style="font-size: 16px">Dahnil Bin Tarudin</h5>
-                                            <div class="designation2" style="font-size: 14px">Chief Executive Officer (CEO)</div>
+                                            <div class="designation2" style="font-size: 14px">Chief Executive Officer
+                                                (CEO)</div>
                                         </div>
                                     </div>
                                 </div>
@@ -538,7 +638,8 @@
                                                     src="images/team/komisaris.jpg" alt=""></a></div>
                                         <div class="lower-box p-2 text-center">
                                             <h5 style="font-size: 16px">Muhammad Izzuddin bin Zainal Abidin</h5>
-                                            <div class="designation2" style="font-size: 14px; border: none">Commissioner</div>
+                                            <div class="designation2" style="font-size: 14px; border: none">
+                                                Commissioner</div>
                                         </div>
                                     </div>
                                 </div>
@@ -550,18 +651,22 @@
                                                     src="images/team/admindir.jpg" alt=""></a></div>
                                         <div class="lower-box p-2 text-center">
                                             <h5 style="font-size: 16px">Dato' Abdul Shukor bin A Hamid</h5>
-                                            <div class="designation2" style="font-size: 14px"> Director of Administration</div>
+                                            <div class="designation2" style="font-size: 14px"> Director of
+                                                Administration</div>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="team-block-two col-xl-1 col-lg-4 col-md-6 col-sm-12"></div>
+                            </div>
+                        </div>
 
+                        <!--Tab-->
+                        <div class="tab" id="all-tab-team">
+                            <div class="row clearfix justify-content-center text-center" id="team-views">
                             </div>
                         </div>
                     </div>
                 </div>
-
             </div>
         </section>
 
@@ -582,25 +687,30 @@
                     <div class="tabs-content">
                         <!--Tab-->
                         <div class="tab active-tab" id="team-tab-news">
-                            <div class="overflow-x-auto whitespace-nowrap py-2 px-1 bg-light rounded text-center mb-4 w-100" style="scrollbar-width: thin;">
+                            <div class="overflow-x-auto whitespace-nowrap py-2 px-1 bg-light rounded text-center mb-4 w-100"
+                                style="scrollbar-width: thin;">
                                 @foreach ($newscategories as $category)
-                                    <a href="https://malindoindonesia.com/news/all?category={{ $category->slug }}" class="inline-block bg-primary text-white text-sm px-3 py-1 rounded-pill me-2 mb-1 ml-1">
+                                    <a href="https://malindoindonesia.com/news/all?category={{ $category->slug }}"
+                                        class="inline-block bg-primary text-white text-sm px-3 py-1 rounded-pill me-2 mb-1 ml-1">
                                         {{ $category->name }}
                                     </a>
                                 @endforeach
                             </div>
-                            <div class="row clearfix" id="grid-news" style="min-height: 785px;" data-masonry='{ "itemSelector": ".item-news" }'>
+                            <div class="row clearfix" id="grid-news" style="min-height: 785px;"
+                                data-masonry='{ "itemSelector": ".item-news" }'>
                                 @foreach ($news as $item)
                                     <div class="item-news team-block-two col-xl-3 col-lg-4 col-md-6 col-sm-12">
-                                        <div class="inner-box" style="cursor: pointer; min-height: unset;" onclick="window.location='{{ route('news.read', $item->slug) }}'">
+                                        <div class="inner-box" style="cursor: pointer; min-height: unset;"
+                                            onclick="window.location='{{ route('news.read', $item->slug) }}'">
                                             <div class="image-box"><a href="javascript:void(0);"><img
                                                         src="{{ asset('storage/' . $item->image_path) }}"
                                                         alt=""></a></div>
                                             <div class="lower-box p-3">
                                                 <h5 style="font-size: 16px">{{ $item->title }}</h5>
                                                 <div class="designation" style="font-size: 12px">
-                                                    @if($item->category)
-                                                        <span class="inline-block bg-primary text-white text-sm px-3 py-1 rounded-pill me-2 mb-1 mr-1">{{ $item->category->name }}</span>
+                                                    @if ($item->category)
+                                                        <span
+                                                            class="inline-block bg-primary text-white text-sm px-3 py-1 rounded-pill me-2 mb-1 mr-1">{{ $item->category->name }}</span>
                                                     @endif
                                                     {{ $item->created_at->diffForHumans() }}
                                                 </div>
@@ -615,9 +725,11 @@
                         </div>
                         <!--Tab-->
                         <div class="tab" id="team-tab-2">
-                            <div class="overflow-x-auto whitespace-nowrap py-2 px-1 bg-light rounded text-center mb-4 w-100" style="scrollbar-width: thin;">
+                            <div class="overflow-x-auto whitespace-nowrap py-2 px-1 bg-light rounded text-center mb-4 w-100"
+                                style="scrollbar-width: thin;">
                                 @foreach ($categories as $category)
-                                    <a href="https://malindoindonesia.com/gallery/all?category={{ $category->slug }}" class="inline-block bg-primary text-white text-sm px-3 py-1 rounded-pill me-2 mb-1 ml-1">
+                                    <a href="https://malindoindonesia.com/gallery/all?category={{ $category->slug }}"
+                                        class="inline-block bg-primary text-white text-sm px-3 py-1 rounded-pill me-2 mb-1 ml-1">
                                         {{ $category->name }}
                                     </a>
                                 @endforeach
@@ -627,33 +739,41 @@
                                     <div class="gallery-item team-block-two col-xl-3 col-lg-4 col-md-6 col-sm-12">
                                         <div class="inner-box" style="min-height: unset;">
                                             <div class="image-box">
-                                                @if($item->type == 'video')
+                                                @if ($item->type == 'video')
                                                     @php
                                                         $videoId = '';
-                                                        $pattern = '%(?:youtube\.com/(?:watch\?v=|embed/)|youtu\.be/)([a-zA-Z0-9_-]{11})%i';
+                                                        $pattern =
+                                                            '%(?:youtube\.com/(?:watch\?v=|embed/)|youtu\.be/)([a-zA-Z0-9_-]{11})%i';
                                                         if (preg_match($pattern, $item->image_path, $matches)) {
                                                             $videoId = $matches[1]; // video ID
                                                         }
                                                     @endphp
-                                                    <a href="https://www.youtube.com/watch?v={{ $videoId }}" class="glightbox" data-gallery="media-group">
-                                                        <img src="https://img.youtube.com/vi/{{ $videoId }}/hqdefault.jpg" alt="YouTube Video">
+                                                    <a href="https://www.youtube.com/watch?v={{ $videoId }}"
+                                                        class="glightbox" data-gallery="media-group">
+                                                        <img src="https://img.youtube.com/vi/{{ $videoId }}/hqdefault.jpg"
+                                                            alt="YouTube Video">
                                                         <div class="play-icon">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="white" viewBox="0 0 24 24">
-                                                                <path d="M8 5v14l11-7z"/>
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="48"
+                                                                height="48" fill="white" viewBox="0 0 24 24">
+                                                                <path d="M8 5v14l11-7z" />
                                                             </svg>
                                                         </div>
                                                     </a>
                                                 @else
-                                                    <a href="{{ asset('storage/' . $item->image_path) }}" class="glightbox" data-gallery="media-group" data-title="{{ $item->title }}">
-                                                        <img src="{{ asset('storage/' . $item->image_path) }}" alt="Image">
+                                                    <a href="{{ asset('storage/' . $item->image_path) }}"
+                                                        class="glightbox" data-gallery="media-group"
+                                                        data-title="{{ $item->title }}">
+                                                        <img src="{{ asset('storage/' . $item->image_path) }}"
+                                                            alt="Image">
                                                     </a>
                                                 @endif
                                             </div>
                                             <div class="lower-box p-3">
                                                 <h5 style="font-size: 16px">{{ $item->title }}</h5>
                                                 <div class="designation" style="font-size: 12px">
-                                                    @if($item->category)
-                                                        <span class="inline-block bg-primary text-white text-sm px-3 py-1 rounded-pill me-2 mb-1 mr-1">{{ $item->category->name }}</span>
+                                                    @if ($item->category)
+                                                        <span
+                                                            class="inline-block bg-primary text-white text-sm px-3 py-1 rounded-pill me-2 mb-1 mr-1">{{ $item->category->name }}</span>
                                                     @endif
                                                 </div>
                                             </div>
@@ -699,10 +819,10 @@
                                 <ul class="clearfix">
                                     <!-- <li><a href="#"><span class="icon"><img src="images/icons/twitter-1.svg"
                                                     alt=""></span></a></li> -->
-                                    <li><a href="https://web.facebook.com/malindocare"><span class="icon"><img src="images/icons/facebook-1.svg"
-                                                    alt=""></span></a></li>
-                                    <li><a href="https://www.youtube.com/@malindocaretv8790"><span class="icon"><img src="images/icons/youtube.svg"
-                                                    alt=""></span></a></li>
+                                    <li><a href="https://web.facebook.com/malindocare"><span class="icon"><img
+                                                    src="images/icons/facebook-1.svg" alt=""></span></a></li>
+                                    <li><a href="https://www.youtube.com/@malindocaretv8790"><span class="icon"><img
+                                                    src="images/icons/youtube.svg" alt=""></span></a></li>
                                     <li><a href="#"><span class="icon"><img
                                                     src="images/icons/instagram-1.svg" alt=""></span></a></li>
                                 </ul>
@@ -966,11 +1086,11 @@
                                             <!-- <li><a href="#"><span class="icon"><img
                                                             src="images/icons/twitter-2.svg"
                                                             alt=""></span></a></li> -->
-                                            <li><a href="https://web.facebook.com/malindocare"><span class="icon"><img
-                                                            src="images/icons/facebook-2.svg"
+                                            <li><a href="https://web.facebook.com/malindocare"><span
+                                                        class="icon"><img src="images/icons/facebook-2.svg"
                                                             alt=""></span></a></li>
-                                            <li><a href="https://www.youtube.com/@malindocaretv8790"><span class="icon"><img
-                                                            src="images/icons/youtube.svg"
+                                            <li><a href="https://www.youtube.com/@malindocaretv8790"><span
+                                                        class="icon"><img src="images/icons/youtube.svg"
                                                             alt=""></span></a></li>
                                             <li><a href="#"><span class="icon"><img
                                                             src="images/icons/instagram-2.svg"
@@ -1015,32 +1135,64 @@
     <script src="js/custom-script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
     <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha384-GNFwBvfVxBkLMJpYMOABq3c+d3KnQxudP/mGPkzpZSTYykLBNsZEnG2D9G/X/+7D" crossorigin="anonymous" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js"
+        integrity="sha384-GNFwBvfVxBkLMJpYMOABq3c+d3KnQxudP/mGPkzpZSTYykLBNsZEnG2D9G/X/+7D" crossorigin="anonymous" async>
+    </script>
     <script>
-            
         const lightbox = GLightbox({
             selector: '.glightbox',
         });
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             // Jika langsung tampil saat page load
             loadMansory();
 
             // Jika ingin aktif saat tab diklik
-            $('.tab-btn').click(function () {
+            $('.tab-btn').click(function() {
                 var tabId = $(this).data('tab');
-                $('.tab').removeClass('active-tab');
-                $(tabId).addClass('active-tab');
-
                 if (tabId === '#team-tab-2') {
                     loadMansory();
                 }
+            });
+
+            $('.show-team').click(function() {
+                $('.show-team').removeClass('active-btn');
+                $(this).addClass('active-btn');
+                $('#all-tab-team').addClass('active-tab');
+                var group = $(this).data('group');
+                $('#team-views').html('');
+                $.ajax({
+                    method: 'GET',
+                    url: '{{ route('teams') }}',
+                    data: {
+                        group: group
+                    },
+                    success: function(response) {
+                        var html = '';
+                        $.each(response, function(index, team) {
+                            html += `
+                                <div class="team-block-two col-xl-2 col-lg-4 col-md-6 col-sm-12">
+                                    <div class="inner-box">
+                                        <div class="image-box"><a href="#"><img style="max-height: 420px;"
+                                                    src="storage/${team.image}" alt=""></a></div>
+                                        <div class="lower-box p-2 text-center">
+                                            <h5 style="font-size: 16px">${team.name}</h5>
+                                            <div class="designation2" style="font-size: 14px">${team.position}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        });
+
+                        $('#team-views').html(html);
+                    }
+                });
             });
         });
 
         function loadMansory() {
             var $grid = $('#grid-gallery');
-            $grid.imagesLoaded(function () {
+            $grid.imagesLoaded(function() {
                 $grid.masonry({
                     itemSelector: '.gallery-item',
                     columnWidth: '.gallery-item',

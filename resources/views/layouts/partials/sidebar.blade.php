@@ -31,7 +31,16 @@
                     <a href="#!" class="pc-link"><span class="pc-micon"><i class="ti ti-photo"></i></span><span class="pc-mtext">Gallery</span><span class="pc-arrow"><i data-feather="chevron-right"></i></span></a>
                     <ul class="pc-submenu">
                         <li class="pc-item"><a class="pc-link" href="/gallery/categories">Category</a></li>
+                        <li class="pc-item"><a class="pc-link" href="/gallery/sliders">List Sliders</a></li>
                         <li class="pc-item"><a class="pc-link" href="/gallery">List Gallery</a></li>
+                    </ul>
+                </li>
+
+                <li class="pc-item pc-hasmenu">
+                    <a href="#!" class="pc-link"><span class="pc-micon"><i class="ti ti-user"></i></span><span class="pc-mtext">Team</span><span class="pc-arrow"><i data-feather="chevron-right"></i></span></a>
+                    <ul class="pc-submenu">
+                        <li class="pc-item"><a class="pc-link" href="/team/groups">Group</a></li>
+                        <li class="pc-item"><a class="pc-link" href="/team">List Team</a></li>
                     </ul>
                 </li>
             </ul>

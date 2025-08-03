@@ -28,6 +28,12 @@
             align-items: center;
             justify-content: center;
         }
+        .overflow-x-auto {
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+            scroll-behavior: smooth;
+        }
     </style>
 </head>
 

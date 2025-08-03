@@ -13,10 +13,10 @@ class GalleryController extends Controller
     public function all(Request $request){
         $slug = $request->category;
         $categories = GalleryCategory::all();
-        $data = Gallery::when($slug, function($query) use ($slug) { 
+        $data = Gallery::when($slug, function($query) use ($slug) {
             $query->whereHas('category', function ($query) use ($slug) {
                 $query->where('gallery_categories.slug', $slug);
-            }); 
+            });
         })->inRandomOrder()->paginate(20);
         return view('gallery', compact('data','categories'));
     }
@@ -125,5 +125,16 @@ class GalleryController extends Controller
         $gallery->delete();
 
         return back()->with('success', 'Gallery deleted.');
+    }
+
+    public function sliders(){
+        $data = Gallery::where('type', 'image')->where('is_slider', '1')->paginate(20);
+        return view('gallery.sliders', compact('data'));
+    }
+
+    public function setSlider(Gallery $gallery) {
+        $gallery->is_slider = !$gallery->is_slider;
+        $gallery->save();
+        return redirect()->route('gallery.sliders')->with('success', 'Slider status updated.');
     }
 }

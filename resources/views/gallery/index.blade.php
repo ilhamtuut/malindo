@@ -48,11 +48,14 @@
                                 @endif
                             </td>
                             <td class="text-center">
-                                <a href="/gallery/{{ $gallery->id }}/edit" class="btn btn-sm btn-primary">Edit</a>
+                                <a href="/gallery/{{ $gallery->id }}/edit" class="btn btn-sm btn-primary mb-1">Edit</a>
+                                @if ($gallery->type == 'image' && $gallery->is_slider == 0)
+                                    <a href="/gallery/sliders/set/{{ $gallery->id }}" class="btn btn-sm btn-success mb-1">Set Sliders</a>
+                                @endif
                                 <form method="POST" action="{{ route('gallery.destroy', $gallery) }}">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    <button type="submit" class="btn btn-sm btn-danger mb-1">Delete</button>
                                 </form>
                             </td>
                         </tr>

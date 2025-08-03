@@ -15,6 +15,14 @@
     <link href="{{ asset('css/responsive.css')}}" rel="stylesheet">
     <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js')}}"></script><![endif]-->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet">
+    <style>
+        .overflow-x-auto {
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+            scroll-behavior: smooth;
+        }
+    </style>
 </head>
 
 <body class="home-two">
@@ -120,7 +128,7 @@
                             <div class="row clearfix" data-masonry='{"percentPosition": true }'>
                                 @forelse ($data as $item)
                                     <div class="team-block-two col-xl-3 col-lg-4 col-md-6 col-sm-12">
-                                        <div class="inner-box" style="cursor: pointer; min-height: unset;" onclick="window.location='{{ route('news.read', $item->slug) }}'"> 
+                                        <div class="inner-box" style="cursor: pointer; min-height: unset;" onclick="window.location='{{ route('news.read', $item->slug) }}'">
                                             <div class="image-box">
                                                 <a href="javascript:void(0);">
                                                     <img src="{{ asset('storage/' . $item->image_path) }}" alt="{{ $item->title }}">

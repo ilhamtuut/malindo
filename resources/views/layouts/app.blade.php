@@ -26,6 +26,12 @@
     <link rel="stylesheet" href="{{ asset('assets/css/style.css')}}" id="main-style-link">
     <link rel="stylesheet" href="{{ asset('assets/css/style-preset.css')}}">
     @yield('style')
+    <style>
+        .btn-sm {
+            font-size: 12px !important;
+            padding: 1px 5px;
+        }
+    </style>
 </head>
 <!-- [Head] end -->
 <!-- [Body] Start -->
